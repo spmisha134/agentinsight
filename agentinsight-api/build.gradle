@@ -19,7 +19,7 @@ tasks.withType(JavaCompile).configureEach {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
-    implementation 'org.xerial:sqlite-jdbc:3.47.2.0'
+    implementation 'org.xerial:sqlite-jdbc:3.53.2.0'
     implementation 'org.flywaydb:flyway-core'
     implementation 'com.fasterxml.jackson.core:jackson-databind'
     implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml'
