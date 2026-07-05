@@ -1,0 +1,19 @@
+classificationRules:
+  - type: TEST
+    patterns:
+      - "**/src/test/**"
+      - "**/src/integrationTest/**"
+      - "*Test.kt"
+      - "*Spec.kt"
+  - type: BACKEND_SOURCE
+    patterns:
+      - "**/src/main/kotlin/**"
+      - "*.kt"
+      - "*.kts"
+  - type: CONFIG
+    patterns:
+      - "*.gradle.kts"
+      - "settings.gradle.kts"
+architectureCandidatePatterns:
+  - "build.gradle.kts"
+  - "settings.gradle.kts"

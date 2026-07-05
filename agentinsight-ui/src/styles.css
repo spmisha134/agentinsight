@@ -405,6 +405,21 @@ h1 {
 .context-accordion-body { padding: 16px; }
 .command-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cache-tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.prompt-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.token-waste-tabs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
 
 .table-toolbar {
   display: flex;
@@ -627,6 +642,10 @@ h1 {
 }
 
 .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-height: 38px;
   padding: 8px 12px;
   border: 1px solid var(--border);
@@ -690,6 +709,16 @@ h1 {
 .compact-table .row {
   grid-template-columns: minmax(180px, 2fr) minmax(120px, 1fr) minmax(96px, .8fr) minmax(82px, .6fr) minmax(92px, .6fr) minmax(128px, .9fr);
   min-width: 760px;
+}
+.recommendation-table .row {
+  grid-template-columns: minmax(220px, 1.7fr) minmax(110px, .8fr) minmax(130px, .9fr) minmax(86px, .6fr) minmax(220px, 1.4fr);
+  min-width: 860px;
+}
+.recommendation-table-compact .row {
+  grid-template-columns: minmax(220px, 1.7fr) minmax(110px, .8fr) minmax(86px, .6fr) minmax(240px, 1.5fr);
+}
+.recommendation-table-compact .row span:nth-child(3) {
+  display: none;
 }
 
 .row span {
@@ -872,6 +901,241 @@ h1 {
 }
 
 .optimization-layout { grid-template-columns: minmax(300px, 1fr) minmax(0, 1.2fr); }
+.context-recommendation-layout {
+  margin-bottom: 16px;
+}
+.context-recommendation-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.context-recommendation-form label {
+  display: grid;
+  gap: 6px;
+}
+.context-recommendation-form label span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 800;
+}
+.context-recommendation-form input,
+.context-recommendation-form select {
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 700;
+}
+.context-recommendation-status {
+  margin-bottom: 0;
+}
+.context-warning-list,
+.dependency-list {
+  display: grid;
+  gap: 8px;
+}
+.context-warning-list span {
+  padding: 9px 10px;
+  border: 1px solid rgba(245, 158, 11, .28);
+  border-radius: var(--radius);
+  background: rgba(245, 158, 11, .08);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 800;
+}
+.prompt-layout {
+  align-items: start;
+}
+.prompt-form {
+  display: grid;
+  gap: 10px;
+}
+.prompt-form label {
+  display: grid;
+  gap: 6px;
+}
+.prompt-form label span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 800;
+}
+.prompt-form input,
+.prompt-form select,
+.prompt-form textarea {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 700;
+}
+.prompt-form input,
+.prompt-form select {
+  height: 38px;
+  padding: 0 10px;
+}
+.prompt-form textarea {
+  min-height: 170px;
+  resize: vertical;
+  padding: 10px;
+  line-height: 1.45;
+}
+.prompt-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.prompt-output {
+  max-height: 420px;
+  overflow: auto;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .035);
+  color: var(--foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.prompt-context-lists {
+  margin-top: 12px;
+}
+.prompt-muted {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 700;
+}
+.prompt-history-table .row {
+  grid-template-columns: minmax(220px, 2fr) minmax(90px, .7fr) minmax(90px, .7fr) minmax(100px, .8fr) minmax(90px, .7fr) minmax(150px, 1fr);
+  min-width: 860px;
+}
+.prompt-error {
+  margin-bottom: 12px;
+}
+.token-waste-layout {
+  align-items: start;
+}
+.token-waste-stack {
+  display: grid;
+  gap: 16px;
+}
+.token-waste-session-select {
+  width: min(760px, 100%);
+}
+.token-waste-action {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .035);
+  overflow: hidden;
+}
+.token-waste-action summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 900;
+}
+.token-waste-action summary small {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.token-waste-action p {
+  margin: 0;
+  padding: 0 12px 10px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.token-waste-action .panel-meta,
+.token-waste-action .prompt-output {
+  margin: 0 12px 12px;
+}
+.token-waste-cause-table .row {
+  grid-template-columns: minmax(180px, 1.2fr) minmax(90px, .55fr) minmax(110px, .7fr) minmax(100px, .7fr) minmax(260px, 1.6fr);
+  min-width: 860px;
+}
+.token-waste-export {
+  max-height: 520px;
+  margin-top: 12px;
+}
+.context-recommendation-accordion {
+  display: grid;
+  gap: 10px;
+}
+.context-recommendation-accordion-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 52%), var(--card);
+  overflow: hidden;
+}
+.context-recommendation-accordion-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 64px;
+  padding: 13px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.context-recommendation-accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+.context-recommendation-accordion-item summary:hover {
+  background: rgba(255, 255, 255, .035);
+}
+.context-recommendation-accordion-item[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+.context-recommendation-accordion-item[open] .accordion-meta svg {
+  transform: rotate(180deg);
+}
+.accordion-title {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.accordion-title strong,
+.accordion-title small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.accordion-title strong {
+  color: var(--foreground);
+  font-size: 15px;
+}
+.accordion-title small {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 700;
+}
+.accordion-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted-foreground);
+}
+.accordion-meta svg {
+  transition: transform .16s ease;
+}
+.accordion-body {
+  padding: 14px 16px 16px;
+}
 .optimization-filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -982,6 +1246,112 @@ h1 {
 .skeleton-value { height: 32px; width: 70%; }
 .skeleton-panel { height: 300px; }
 
+.task-context-analyzer,
+.task-context-results {
+  display: grid;
+  gap: 18px;
+}
+.task-context-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.task-context-form {
+  display: grid;
+  gap: 14px;
+}
+.task-context-form label,
+.task-context-options label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 700;
+}
+.task-context-form textarea,
+.task-context-form select,
+.task-context-form input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  padding: 10px 12px;
+}
+.task-context-form textarea {
+  resize: vertical;
+}
+.task-context-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.task-context-toggle {
+  min-height: 40px;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  align-content: center;
+}
+.task-context-toggle input {
+  width: auto;
+}
+.task-context-classification {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.task-context-classification span,
+.task-context-avoid-list span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.task-context-table .row {
+  grid-template-columns: minmax(220px, 1.6fr) .7fr .7fr .7fr minmax(220px, 1.7fr) 150px;
+}
+.muted-row {
+  opacity: .48;
+}
+.task-context-row-actions,
+.task-context-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.task-context-actions {
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.task-context-avoid-list {
+  display: grid;
+  gap: 10px;
+}
+.task-context-avoid-list > div {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.task-context-avoid-list > div:last-child {
+  border-bottom: 0;
+}
+.task-context-prompt {
+  max-height: 520px;
+  overflow: auto;
+  margin: 0;
+  white-space: pre-wrap;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
 @media (max-width: 1120px) {
   .app-shell { grid-template-columns: 1fr; }
   .sidebar {
@@ -1016,6 +1386,8 @@ h1 {
   }
   .replay-layout,
   .optimization-layout { grid-template-columns: 1fr; }
+  .context-recommendation-form { grid-template-columns: 1fr; }
+  .task-context-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -1060,9 +1432,26 @@ h1 {
   .command-session-table .row,
   .cache-session-table .row,
   .cache-impact-table .row,
-  .compact-table .row {
+  .compact-table .row,
+  .recommendation-table .row,
+  .recommendation-table-compact .row,
+  .task-context-table .row,
+  .prompt-history-table .row,
+  .token-waste-cause-table .row {
     grid-template-columns: 1fr;
     align-items: start;
+  }
+  .prompt-controls {
+    grid-template-columns: 1fr;
+  }
+  .task-context-options {
+    grid-template-columns: 1fr;
+  }
+  .task-context-actions {
+    justify-content: flex-start;
+  }
+  .recommendation-table-compact .row span:nth-child(3) {
+    display: block;
   }
   .row.header { display: none; }
   .pagination { align-items: flex-start; flex-direction: column; }

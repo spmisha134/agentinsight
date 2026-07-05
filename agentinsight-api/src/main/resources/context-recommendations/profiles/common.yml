@@ -1,0 +1,45 @@
+ignoredPathSegments:
+  - .git
+  - .gradle
+  - .idea
+  - .mvn
+  - build
+  - target
+  - dist
+  - out
+  - coverage
+  - node_modules
+  - vendor
+classificationRules:
+  - type: SPEC
+    patterns:
+      - "specs/**"
+      - "**/specs/**"
+      - "requirements.md"
+      - "acceptance-criteria.md"
+      - "api-contract.md"
+      - "implementation-plan.md"
+  - type: DOC
+    patterns:
+      - "docs/**"
+      - "**/docs/**"
+      - "*.md"
+      - "*.adoc"
+  - type: CONFIG
+    patterns:
+      - "*.yml"
+      - "*.yaml"
+      - "*.json"
+      - "*.toml"
+      - "*.properties"
+      - "Dockerfile"
+      - "docker-compose.yml"
+architectureCandidatePatterns:
+  - "AGENTS.md"
+  - "GEMINI.md"
+  - "README.md"
+  - "**/api/**"
+  - "**/service/**"
+  - "**/repository/**"
+  - "**/scanner/**"
+  - "**/config/**"

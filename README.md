@@ -1,8 +1,55 @@
-# AgentInsight
+<div align="center"><pre>
+     _                    _   ___           _       _     _
+    / \   __ _  ___ _ __ | |_|_ _|_ __  ___(_) __ _| |__ | |_
+   / _ \ / _` |/ _ \ '_ \| __|| || '_ \/ __| |/ _` | '_ \| __|
+  / ___ \ (_| |  __/ | | | |_ | || | | \__ \ | (_| | | | | |_
+ /_/   \_\__, |\___|_| |_|\__|___|_| |_|___/_|\__, |_| |_|\__|
+         |___/                                 |___/
+          Local-first observability for OpenAI Codex usage
+</pre></div>
 
-Production-ready local observability and analytics for AI coding assistants.
+<p align="center"><strong>Sessions · rollouts · token usage · costs · search · repositories · models · skills</strong></p>
 
-![Dashboard Preview](assets/images/dashboard.png)
+<p align="center">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.0-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot 4.0.0">
+  <img src="https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white" alt="Java 21">
+  <img src="https://img.shields.io/badge/Gradle-9.5.1-02303A?logo=gradle&logoColor=white" alt="Gradle 9.5.1">
+  <img src="https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=111827" alt="React TypeScript">
+  <img src="https://img.shields.io/badge/Vite-frontend-646CFF?logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/SQLite-local%20index-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Docker%20Compose-ready-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
+</p>
+
+<p align="center">
+  <a href="#get-started">Get started</a> ·
+  <a href="#what-it-does">Features</a> ·
+  <a href="#how-it-works">Architecture</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="docs/RUNBOOK.md">Runbook</a>
+</p>
+
+---
+
+AgentInsight turns local Codex session data into a private analytics workspace. It discovers sessions, parses rollout
+events, estimates cost from token usage, indexes prompts and responses for search, and surfaces dashboard, repository,
+model, and skills analytics without uploading your provider files.
+
+<p align="center">
+  <img src="assets/images/dashboard.png" alt="AgentInsight dashboard preview" width="900">
+</p>
+
+## What it does
+
+- **Session discovery** - reads local Codex state and session files from configured provider paths.
+- **Rollout parsing** - streams `sessions/**/*.jsonl` events without loading large files fully into memory.
+- **Cost estimation** - calculates usage from rollout token events with configurable pricing.
+- **Search** - indexes prompts, responses, repositories, and models with results linked back to sessions.
+- **Dashboard analytics** - summarizes sessions, costs, tokens, cache behavior, and activity over time.
+- **Repository analytics** - groups usage and behavior by local project.
+- **Model analytics** - compares model usage, cost, and token patterns.
+- **Skills analytics** - surfaces usage patterns for coding-agent skills and workflows.
+- **Task and prompt insights** - includes token waste analysis, task context recommendations, and prompt optimization.
+- **Local-first operation** - reads provider data as source material and stores the AgentInsight index locally.
 
 ## Preview
 
@@ -22,87 +69,53 @@ Production-ready local observability and analytics for AI coding assistants.
   <img src="assets/images/settings.png" width="45%" alt="Settings" />
 </p>
 
-It reads local provider data from paths configured in `.env`. For the Codex provider, configure `AGENTINSIGHT_CODEX_HOME` to a local Codex home directory containing:
-
-- `state_*.sqlite` for thread/session metadata
-- `sessions/**/*.jsonl` for events, token usage, tool calls, and transcript data
-
-## Stack
-
-- Backend: Spring Boot 4, Java 21 bytecode, Java 25 runtime, SQLite JDBC
-- Frontend: React, TypeScript, Vite, Recharts
-- Runtime DB: local SQLite index configured through `.env`
-- Deployment: direct dev mode; compose/deployment notes live in the resource folder
-
-## Local Development
-
-```bash
-cd agentinsight-api
-set -a
-. ../.env
-set +a
-./gradlew bootRun
-```
-
-In another terminal:
-
-```bash
-cd agentinsight-ui
-npm install
-npm run dev
-```
-
-Backend health:
+## How it works
 
 ```text
-http://localhost:8081/api/health
+Local Codex home
+  state_*.sqlite
+  sessions/**/*.jsonl
+        |
+        v
+AgentInsight API
+  provider adapters -> rollout parser -> local SQLite index -> analytics services
+        |
+        v
+AgentInsight UI
+  dashboard -> sessions -> search -> repositories -> costs -> models -> skills -> insights
 ```
 
-Open:
+AgentInsight treats Codex data as read-only input. Provider-owned files such as `history.jsonl`, `sessions/`, and
+`state_*.sqlite` are never modified. Application-owned data is written only to the configured AgentInsight data path.
 
-```text
-http://localhost:5173
-```
+## Get started
 
-## Workspace
-
-This repository is structured as a monorepo with separate backend and frontend packages:
-
-```text
-agentinsight-api/  Spring Boot API
-agentinsight-ui/   React/Vite UI
-```
-
-Project specifications, architecture notes, and implementation documents are kept outside this publishable source tree:
-
-```text
-../application-build-resources/AgentInsight/
-  specs/         source-of-truth specifications
-  docs/          project documentation
-  template/      UI component and template reference
-  ui structure/  React application structure reference
-```
-
-Backend commands:
+The fastest way to run the full stack is Docker Compose:
 
 ```bash
-cd agentinsight-api
-./gradlew test
+docker compose up --build -d
 ```
 
-Frontend commands:
+Then open:
+
+| Service | URL |
+| ------- | --- |
+| UI | <http://localhost:5173> |
+| API | <http://localhost:8081> |
+| Health check | <http://localhost:8081/api/health> |
+
+Stop the stack with:
 
 ```bash
-cd agentinsight-ui
-npm run build
-npm run preview
+docker compose down
 ```
 
-## Local Environment
+For native development, troubleshooting, and AI-assisted implementation workflows, see the
+[AgentInsight runbook](docs/RUNBOOK.md).
 
-Runtime paths and ports live in the root `.env` file. The file is ignored by Git and must not be committed.
+## Configuration
 
-Expected variables:
+Runtime configuration lives in a root `.env` file. It is intentionally ignored by Git.
 
 ```text
 AGENTINSIGHT_CODEX_HOME=/path/to/.codex
@@ -113,7 +126,12 @@ AGENTINSIGHT_UI_PORT=5173
 SERVER_PORT=8081
 ```
 
-Direct backend dev mode uses the Gradle wrapper. Gradle 9.5.1 is required because the project runs with Java 25:
+For Docker Compose, `AGENTINSIGHT_CODEX_HOME` is mounted read-only at `/codex` and AgentInsight data is stored in the
+`agentinsight-data` volume.
+
+## Native development
+
+Backend:
 
 ```bash
 cd agentinsight-api
@@ -123,23 +141,85 @@ set +a
 ./gradlew bootRun
 ```
 
-## Features
+Frontend:
 
-- **Dashboard Overview**: High-level metrics for sessions, costs, and token usage.
-- **Session Explorer & Replay**: Navigate through history with full rollout transcript replays.
-- **Live Usage Tracking**: Real-time monitoring of active agent sessions and events.
-- **Cost Estimation**: Accurate cost tracking derived from local token events.
-- **Token Optimization**: Analytics for cached token savings and context efficiency.
-- **Analytics Suites**:
-    - **Command Analytics**: Insight into the most frequent and impactful agent commands.
-    - **Tool Analytics**: Performance and usage patterns of integrated agent tools.
-    - **Context Memory**: Analysis of how much context is being used and retained.
-    - **Model & Repository Analytics**: breakdown of usage by specific models and projects.
-- **JSONL Rollout Parser**: High-performance streaming parser for local provider logs.
-- **Local-Only Design**: Privacy-first architecture that processes data entirely on your machine.
+```bash
+cd agentinsight-ui
+npm install
+npm run dev
+```
 
-## Cost Accuracy
+Validation commands:
 
-Cost is estimated from local token events. Prices are configurable in `agentinsight-api/src/main/resources/pricing.yml`.
+```bash
+npm run build
+npm run test
+```
 
-The first implementation uses the latest `token_count` event per rollout as the final session usage snapshot.
+## Project layout
+
+```text
+agentinsight-api/  Spring Boot API, parsing, persistence, analytics services
+agentinsight-ui/   React/Vite analytics UI
+docs/              Local runbooks and operational notes
+assets/images/     README screenshots
+```
+
+Project specifications and design resources live outside the publishable source tree:
+
+```text
+../application-build-resources/AgentInsight/
+  specs/         source-of-truth specifications
+  docs/          project documentation
+  template/      UI component and template reference
+  ui structure/  React application structure reference
+```
+
+Implementation follows those specifications first. New behavior should start from the relevant spec, requirements,
+acceptance criteria, and task list.
+
+## Key modules
+
+| Area | Description |
+| ---- | ----------- |
+| Dashboard | Session, cost, token, cache, and activity summaries |
+| Sessions | Session explorer and rollout transcript replay |
+| Search | Prompt, response, repository, and model search linked to sessions |
+| Costs | Configurable cost estimation from token events |
+| Repositories | Usage and activity by local project |
+| Models | Token, cache, and cost patterns by model |
+| Skills | Analytics for coding-agent skill usage |
+| Token Waste Advisor | Evidence-backed waste reports and prompt-only analysis |
+| Task Context Analyzer | Repository-scoped context recommendations for new tasks |
+| Prompt Optimization | Focused prompt generation, review, comparison, and local save workflows |
+
+## Cost accuracy
+
+Cost calculations originate from rollout token events. The preferred source is `token_count`, including input tokens,
+cached input tokens, and output tokens. Pricing is configurable in:
+
+```text
+agentinsight-api/src/main/resources/pricing.yml
+```
+
+Pricing must not be hardcoded into business logic.
+
+## Documentation
+
+| Topic | Link |
+| ----- | ---- |
+| Runbook | [docs/RUNBOOK.md](docs/RUNBOOK.md) |
+| Root agent instructions | [AGENTS.md](AGENTS.md) |
+| API agent instructions | [agentinsight-api/AGENTS.md](agentinsight-api/AGENTS.md) |
+| UI agent instructions | [agentinsight-ui/AGENTS.md](agentinsight-ui/AGENTS.md) |
+| Docker Compose | [docker-compose.yml](docker-compose.yml) |
+
+## Privacy model
+
+AgentInsight is designed for local analysis of local coding-agent data:
+
+- Provider files are read-only.
+- Imports continue past corrupt files and unknown events.
+- Metrics are reproducible from imported source data.
+- No random sampling or hidden calculations are used for analytics.
+- Search and analytics results remain traceable to sessions.

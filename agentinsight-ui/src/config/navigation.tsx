@@ -7,9 +7,13 @@ import {
   Database,
   Eye,
   Gauge,
+  GitPullRequestArrow,
   LayoutDashboard,
   Lightbulb,
+  MessageSquareText,
+  ScanSearch,
   Settings,
+  ShieldAlert,
   Terminal,
   Wrench,
   Zap,
@@ -24,6 +28,10 @@ export type Screen =
   | 'commands'
   | 'replay'
   | 'optimization'
+  | 'taskContextAnalyzer'
+  | 'contextRecommendations'
+  | 'promptOptimization'
+  | 'tokenWasteAdvisor'
   | 'analytics'
   | 'sessions'
   | 'settings';
@@ -92,6 +100,26 @@ export const NAV_GROUPS: NavigationGroup[] = [
         icon: <Lightbulb size={18} />,
       },
       {
+        screen: 'taskContextAnalyzer',
+        label: 'Task Context Analyzer',
+        icon: <ScanSearch size={18} />,
+      },
+      {
+        screen: 'contextRecommendations',
+        label: 'Context Recommendations',
+        icon: <GitPullRequestArrow size={18} />,
+      },
+      {
+        screen: 'promptOptimization',
+        label: 'Prompt Optimization',
+        icon: <MessageSquareText size={18} />,
+      },
+      {
+        screen: 'tokenWasteAdvisor',
+        label: 'Token Waste Advisor',
+        icon: <ShieldAlert size={18} />,
+      },
+      {
         screen: 'analytics',
         label: 'Repository Analytics',
         icon: <BarChart3 size={18} />,
@@ -130,6 +158,10 @@ export function screenTitle(screen: Screen) {
     commands: 'Command Analytics',
     replay: 'Agent Replay',
     optimization: 'Usage Optimization',
+    taskContextAnalyzer: 'Task Context Analyzer',
+    contextRecommendations: 'Context Recommendations',
+    promptOptimization: 'Prompt Optimization',
+    tokenWasteAdvisor: 'Token Waste Advisor',
     analytics: 'Analytics',
     sessions: 'Sessions',
     settings: 'Settings',

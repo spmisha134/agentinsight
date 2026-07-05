@@ -1,0 +1,23 @@
+classificationRules:
+  - type: TEST
+    patterns:
+      - "**/src/test/**"
+      - "**/src/integrationTest/**"
+      - "*Test.java"
+      - "*Tests.java"
+  - type: BACKEND_SOURCE
+    patterns:
+      - "**/src/main/java/**"
+      - "**/server/**"
+      - "**/backend/**"
+      - "*.java"
+  - type: CONFIG
+    patterns:
+      - "*.gradle"
+      - "pom.xml"
+      - "settings.gradle"
+architectureCandidatePatterns:
+  - "build.gradle"
+  - "pom.xml"
+  - "settings.gradle"
+  - "**/controller/**"

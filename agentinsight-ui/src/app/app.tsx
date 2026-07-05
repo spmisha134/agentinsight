@@ -10,13 +10,17 @@ const AnalyticsScreen = lazy(() => import('../features/analytics/components/anal
 const CacheScreen = lazy(() => import('../features/cache/components/cache-screen').then((module) => ({ default: module.CacheScreen })));
 const CommandScreen = lazy(() => import('../features/commands/components/command-screen').then((module) => ({ default: module.CommandScreen })));
 const ContextScreen = lazy(() => import('../features/context/components/context-screen').then((module) => ({ default: module.ContextScreen })));
+const ContextRecommendationScreen = lazy(() => import('../features/context-recommendations/components/context-recommendation-screen').then((module) => ({ default: module.ContextRecommendationScreen })));
 const OverviewScreen = lazy(() => import('../features/dashboard/components/overview-screen').then((module) => ({ default: module.OverviewScreen })));
 const LiveScreen = lazy(() => import('../features/live/components/live-screen').then((module) => ({ default: module.LiveScreen })));
 const OptimizationScreen = lazy(() => import('../features/optimization/components/optimization-screen').then((module) => ({ default: module.OptimizationScreen })));
+const PromptOptimizationScreen = lazy(() => import('../features/prompt-optimization/components/prompt-optimization-screen').then((module) => ({ default: module.PromptOptimizationScreen })));
+const TaskContextAnalyzerScreen = lazy(() => import('../features/task-context-analyzer/components/task-context-analyzer-screen').then((module) => ({ default: module.TaskContextAnalyzerScreen })));
 const ProviderSetupScreen = lazy(() => import('../features/providers/components/provider-setup-screen').then((module) => ({ default: module.ProviderSetupScreen })));
 const ReplayScreen = lazy(() => import('../features/replay/components/replay-screen').then((module) => ({ default: module.ReplayScreen })));
 const SessionsScreen = lazy(() => import('../features/sessions/components/sessions-screen').then((module) => ({ default: module.SessionsScreen })));
 const SettingsScreen = lazy(() => import('../features/settings/components/settings-screen').then((module) => ({ default: module.SettingsScreen })));
+const TokenWasteAdvisorScreen = lazy(() => import('../features/token-waste-advisor/components/token-waste-advisor-screen').then((module) => ({ default: module.TokenWasteAdvisorScreen })));
 const ToolScreen = lazy(() => import('../features/tools/components/tool-screen').then((module) => ({ default: module.ToolScreen })));
 
 export function App() {
@@ -178,6 +182,18 @@ export function App() {
             optimization={usageOptimization}
             optimizationDaily={optimizationDaily}
           />
+        )}
+        {screen === 'contextRecommendations' && (
+          <ContextRecommendationScreen />
+        )}
+        {screen === 'taskContextAnalyzer' && (
+          <TaskContextAnalyzerScreen />
+        )}
+        {screen === 'promptOptimization' && (
+          <PromptOptimizationScreen />
+        )}
+        {screen === 'tokenWasteAdvisor' && (
+          <TokenWasteAdvisorScreen sessions={sessions} />
         )}
         {screen === 'analytics' && (
           <AnalyticsScreen dashboard={dashboard} />

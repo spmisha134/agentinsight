@@ -1,0 +1,16 @@
+classificationRules:
+  - type: CONFIG
+    patterns:
+      - "application.yml"
+      - "application.yaml"
+      - "application.properties"
+      - "bootstrap.yml"
+      - "bootstrap.yaml"
+architectureCandidatePatterns:
+  - "application.yml"
+  - "application.yaml"
+  - "application.properties"
+  - "**/controller/**"
+  - "**/service/**"
+  - "**/repository/**"
+  - "**/config/**"

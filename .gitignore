@@ -5,6 +5,8 @@
 !/GEMINI.md
 !/AGENTS.md
 !/assets/
+!/.agents/
+!/docs/
 !/docker-compose.yml
 !/agentinsight-api/
 !/agentinsight-api/**
@@ -20,6 +22,11 @@
 **/.vscode/
 *.code-workspace
 
+# Local agent tool state. Workspace-owned agent instructions and packaged skills
+# live in GEMINI.md and .agents/, which are intentionally publishable.
+.gemini/
+.gemini/**
+
 # Logs
 *.log
 **/*.log
@@ -28,6 +35,14 @@
 **/.env
 **/.env.*
 !**/.env.example
+
+# AgentInsight local runtime data
+**/.agentinsight-data/
+agentinsight-api/${AGENTINSIGHT_DATA_PATH}/
+agentinsight-api/${AGENTINSIGHT_DB_PATH}
+**/*.db
+**/*.db-shm
+**/*.db-wal
 
 # Codex/session imports must remain local and read-only.
 **/history.jsonl

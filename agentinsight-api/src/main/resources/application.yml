@@ -11,3 +11,12 @@ agentinsight:
   codex-source-path: ${AGENTINSIGHT_CODEX_HOME}
   data-path: ${AGENTINSIGHT_DATA_PATH}
   database-path: ${AGENTINSIGHT_DB_PATH}
+  context-recommendations:
+    max-depth: ${AGENTINSIGHT_CONTEXT_RECOMMENDATION_MAX_DEPTH:14}
+    max-files: ${AGENTINSIGHT_CONTEXT_RECOMMENDATION_MAX_FILES:10000}
+    profile-names:
+      - common
+      - java
+      - kotlin
+      - spring
+      - node

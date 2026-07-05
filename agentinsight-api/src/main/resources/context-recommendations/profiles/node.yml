@@ -1,0 +1,42 @@
+classificationRules:
+  - type: TEST
+    patterns:
+      - "**/test/**"
+      - "**/tests/**"
+      - "**/__tests__/**"
+      - "*.test.ts"
+      - "*.test.tsx"
+      - "*.spec.ts"
+      - "*.spec.tsx"
+      - "*.test.js"
+      - "*.spec.js"
+  - type: FRONTEND_SOURCE
+    patterns:
+      - "**/src/features/**"
+      - "**/src/components/**"
+      - "**/src/routes/**"
+      - "**/frontend/**"
+      - "**/client/**"
+      - "**/web/**"
+      - "*.ts"
+      - "*.tsx"
+      - "*.js"
+      - "*.jsx"
+      - "*.css"
+      - "*.scss"
+      - "*.html"
+  - type: CONFIG
+    patterns:
+      - "package.json"
+      - "package-lock.json"
+      - "pnpm-lock.yaml"
+      - "yarn.lock"
+      - "vite.config.ts"
+      - "tsconfig.json"
+architectureCandidatePatterns:
+  - "package.json"
+  - "vite.config.ts"
+  - "tsconfig.json"
+  - "**/components/**"
+  - "**/routes/**"
+  - "**/hooks/**"
