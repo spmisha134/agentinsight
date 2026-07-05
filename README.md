@@ -11,6 +11,7 @@
 <p align="center"><strong>Sessions · rollouts · token usage · costs · search · repositories · models · skills</strong></p>
 
 <p align="center">
+  <a href="https://github.com/spmisha134/agentinsight/actions/workflows/build.yml"><img src="https://github.com/spmisha134/agentinsight/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/Spring%20Boot-4.0.0-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot 4.0.0">
   <img src="https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white" alt="Java 21">
   <img src="https://img.shields.io/badge/Gradle-9.5.1-02303A?logo=gradle&logoColor=white" alt="Gradle 9.5.1">
@@ -35,6 +36,12 @@
 AgentInsight turns local Codex session data into a private analytics workspace. It discovers sessions, parses rollout
 events, estimates cost from token usage, indexes prompts and responses for search, and surfaces dashboard, repository,
 model, and skills analytics without uploading your provider files.
+
+## Project status
+
+AgentInsight is in active alpha development. It is intended for local-only usage, private experimentation, and iterative
+validation against real Codex usage data. APIs, database tables, and analytics views may still change before a stable
+release.
 
 <p align="center">
   <img src="assets/images/dashboard.png" alt="AgentInsight dashboard preview" width="900">
@@ -216,8 +223,8 @@ Pricing must not be hardcoded into business logic.
 
 ## Releases
 
-No stable tagged release has been published yet. Until the first tag, track release notes in
-[CHANGELOG.md](CHANGELOG.md) and use the default branch for development builds.
+Releases are created from version tags by the GitHub Actions release workflow. The first public release is `v0.1.0`;
+release notes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
 ## Privacy model
 
