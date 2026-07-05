@@ -18,6 +18,7 @@
   <img src="https://img.shields.io/badge/Vite-frontend-646CFF?logo=vite&logoColor=white" alt="Vite">
   <img src="https://img.shields.io/badge/SQLite-local%20index-003B57?logo=sqlite&logoColor=white" alt="SQLite">
   <img src="https://img.shields.io/badge/Docker%20Compose-ready-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License: Apache 2.0"></a>
 </p>
 
 <p align="center">
@@ -25,6 +26,7 @@
   <a href="#what-it-does">Features</a> ·
   <a href="#how-it-works">Architecture</a> ·
   <a href="#configuration">Configuration</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="docs/RUNBOOK.md">Runbook</a>
 </p>
 
@@ -163,20 +165,14 @@ agentinsight-api/  Spring Boot API, parsing, persistence, analytics services
 agentinsight-ui/   React/Vite analytics UI
 docs/              Local runbooks and operational notes
 assets/images/     README screenshots
+.github/           Issue, pull request, and release templates
 ```
 
-Project specifications and design resources live outside the publishable source tree:
+## Development model
 
-```text
-../application-build-resources/AgentInsight/
-  specs/         source-of-truth specifications
-  docs/          project documentation
-  template/      UI component and template reference
-  ui structure/  React application structure reference
-```
-
-Implementation follows those specifications first. New behavior should start from the relevant spec, requirements,
-acceptance criteria, and task list.
+AgentInsight uses spec-driven development. New behavior should start from a documented requirement, issue, or
+specification, and pull requests should explain the requirements implemented, acceptance criteria satisfied, and tests
+added. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 
 ## Key modules
 
@@ -209,10 +205,19 @@ Pricing must not be hardcoded into business logic.
 | Topic | Link |
 | ----- | ---- |
 | Runbook | [docs/RUNBOOK.md](docs/RUNBOOK.md) |
+| Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
+| Security | [SECURITY.md](SECURITY.md) |
+| License | [LICENSE](LICENSE) |
 | Root agent instructions | [AGENTS.md](AGENTS.md) |
 | API agent instructions | [agentinsight-api/AGENTS.md](agentinsight-api/AGENTS.md) |
 | UI agent instructions | [agentinsight-ui/AGENTS.md](agentinsight-ui/AGENTS.md) |
 | Docker Compose | [docker-compose.yml](docker-compose.yml) |
+
+## Releases
+
+No stable tagged release has been published yet. Until the first tag, track release notes in
+[CHANGELOG.md](CHANGELOG.md) and use the default branch for development builds.
 
 ## Privacy model
 
