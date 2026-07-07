@@ -57,6 +57,8 @@ agentinsight-api/${AGENTINSIGHT_DB_PATH}
 **/sessions/
 !agentinsight-ui/src/features/sessions/
 !agentinsight-ui/src/features/sessions/**
+!agentinsight-mcp/internal/infrastructure/agentinsight/sessions/
+!agentinsight-mcp/internal/infrastructure/agentinsight/sessions/**
 **/state_*.sqlite
 **/*.sqlite
 **/*.sqlite-shm
