@@ -27,7 +27,7 @@ public class ContextExtractor {
     private static final Pattern AGENTS = Pattern.compile("\\bAGENTS\\.md\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern SKILL = Pattern.compile("\\b([A-Za-z0-9_.-]+/)?SKILL\\.md\\b|\\bskills?/([A-Za-z0-9_.-]+)\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern PROJECT_DOC = Pattern.compile(
-        "(?<![A-Za-z0-9_.-])((?:\\.\\./)?application-build-resources/AgentInsight/(?:specs|docs)/[A-Za-z0-9_./-]+|(?:specs|docs)/[A-Za-z0-9_./-]+|README\\.md)\\b",
+        "(?<![A-Za-z0-9_.-])((?:docs)/[A-Za-z0-9_./-]+|README\\.md)\\b",
         Pattern.CASE_INSENSITIVE
     );
 

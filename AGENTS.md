@@ -15,19 +15,17 @@ The system provides:
 * Model analytics
 * Skills analytics
 
-The source of truth is the sibling resource directory `../application-build-resources/AgentInsight/specs`.
-
-Implementation must always follow specifications.
+Implementation must follow documented requirements, acceptance criteria, and issue context.
 
 ---
 
 # Development Methodology
 
-This repository follows Spec Driven Development.
+This repository follows requirement-driven development.
 
 Implementation order:
 
-1. Read specification.
+1. Read the documented requirement or issue.
 2. Read requirements.
 3. Read acceptance criteria.
 4. Read tasks.
@@ -35,13 +33,13 @@ Implementation order:
 6. Create tests.
 7. Validate acceptance criteria.
 
-Never implement functionality that is not described by a specification.
+Never implement functionality that is not described by a documented requirement, issue, or acceptance criterion.
 
 If a requirement is unclear:
 
 STOP
 
-Request clarification through specification updates.
+Request clarification before implementing.
 
 ---
 
@@ -50,26 +48,15 @@ Request clarification through specification updates.
 ```text
 agentinsight-api/
 agentinsight-ui/
+agentinsight-mcp/
 README.md
 .gitignore
 ```
 
-Only `agentinsight-api/`, `agentinsight-ui/`, `README.md`, and `.gitignore` are intended for publishing from this repository.
-Project resources live outside this source tree:
+Only `agentinsight-api/`, `agentinsight-ui/`, `agentinsight-mcp/`, `README.md`, and `.gitignore` are intended for publishing from this repository.
+Do not publish local planning resources or private workspace paths.
 
-```text
-../application-build-resources/AgentInsight/
-├── specs/
-├── docs/
-├── template/
-└── ui structure/
-```
-
-Specifications:
-
-Specifications are the source of truth.
-
-Code must conform to specifications.
+Code must conform to documented requirements and acceptance criteria.
 
 ---
 
@@ -90,6 +77,12 @@ Frontend:
 * Vite
 * Tailwind
 * Recharts
+
+MCP:
+
+* Go
+* github.com/modelcontextprotocol/go-sdk
+* stdio transport
 
 Deployment:
 
@@ -169,6 +162,29 @@ routes/
 ```
 
 Avoid creating generic dumping grounds.
+
+---
+
+# MCP Rules
+
+AgentInsight MCP is a local-first, read-only adapter over `agentinsight-api`.
+
+Use:
+
+* Go
+* `github.com/modelcontextprotocol/go-sdk`
+* explicit tool schemas
+* deterministic JSON text results
+* structured MCP error results
+
+Avoid:
+
+* direct parsing of provider source files from MCP
+* write-capable MCP tools unless documented requirements explicitly require them
+* business or analytics logic in transport registration code
+* global mutable clients or package-level runtime state
+
+MCP tools must call the configured AgentInsight API and preserve the same read-only provider safety guarantees as the backend.
 
 ---
 
@@ -293,7 +309,7 @@ Unknown events:
 
 # Testing Rules
 
-Every specification requires:
+Every feature requires:
 
 * Unit tests
 * Integration tests
@@ -311,14 +327,7 @@ Minimum coverage:
 
 # Pull Request Rules
 
-Every PR must reference the specification being implemented.
-
-Example:
-
-```text
-Implements:
-../application-build-resources/AgentInsight/specs/020-rollout-parser
-```
+Every PR must reference the documented requirement, issue, or acceptance criteria being implemented.
 
 PR description must include:
 
@@ -330,7 +339,7 @@ PR description must include:
 
 # Review Rules
 
-Review against specification.
+Review against documented requirements.
 
 Questions:
 
@@ -339,13 +348,13 @@ Questions:
 3. Are tests present?
 4. Is architecture respected?
 
-Review based on specifications, not personal preference.
+Review based on documented requirements, not personal preference.
 
 ---
 
 # Definition Of Done
 
-A specification is complete when:
+A feature is complete when:
 
 * Requirements implemented
 * Tests passing
@@ -353,4 +362,4 @@ A specification is complete when:
 * Documentation updated
 * Review completed
 
-Only then mark the specification as complete.
+Only then mark the feature as complete.

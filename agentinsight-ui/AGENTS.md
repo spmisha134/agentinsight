@@ -6,11 +6,11 @@ The root `AGENTS.md` remains authoritative. This file adds frontend-specific rul
 
 ## Source Of Truth
 
-Before implementing frontend behavior, read the relevant specification under `../../application-build-resources/AgentInsight/specs`.
+Before implementing frontend behavior, read the relevant documented requirement, issue, and acceptance criteria.
 
-Do not add screens, controls, analytics, API calls, or visual states that are not described by a specification or directly required to satisfy its acceptance criteria.
+Do not add screens, controls, analytics, API calls, or visual states that are not described by a documented requirement or directly required to satisfy acceptance criteria.
 
-If the frontend requirement is unclear, stop and request a specification update.
+If the frontend requirement is unclear, stop and request clarification.
 
 ## Stack
 
@@ -22,40 +22,20 @@ Use:
 * Recharts
 * Existing CSS and UI primitives in `src/components/ui`
 
-Do not introduce a new UI framework, state library, router, chart library, or styling system unless the specification requires it.
+Do not introduce a new UI framework, state library, router, chart library, or styling system unless documented requirements require it.
 
 ## UI Resources
 
-Frontend resources live in the sibling resource directory:
+Use existing UI primitives and the current frontend structure as the source of implementation patterns.
 
-```text
-../../application-build-resources/AgentInsight/template
-../../application-build-resources/AgentInsight/ui structure
-```
+Do not copy private workspace resources or local reference projects into `agentinsight-ui/`.
 
-Use those only as references when a specification, task, or user request explicitly calls for them.
-
-Use `template` as the UI component, styling, and template reference.
-
-Use `ui structure` as the React application organization reference.
-
-These resources do not override:
-
-1. the relevant `../../application-build-resources/AgentInsight/specs` document
-2. the root `../AGENTS.md`
-3. this `agentinsight-ui/AGENTS.md`
-4. the existing AgentInsight frontend structure
-
-AgentInsight does not automatically adopt the full resource project structure just because those resources exist.
-
-Do not copy `template` or `ui structure` wholesale into `agentinsight-ui/`.
-
-When borrowing a pattern from the UI resources:
+When borrowing an approved pattern:
 
 * adapt it to the existing feature-based structure
 * use existing UI primitives when possible
-* keep styling consistent with `src/styles.css` and `../../application-build-resources/AgentInsight/specs/006-ui-foundation`
-* avoid adding new dependencies unless the specification requires them
+* keep styling consistent with `src/styles.css`
+* avoid adding new dependencies unless documented requirements require them
 * document any intentional structural deviation in the final response
 
 ## Feature Structure
@@ -95,7 +75,7 @@ Do not hide backend failures. Show a user-facing error or unsupported state when
 
 ## UI Rules
 
-Follow `../../application-build-resources/AgentInsight/specs/006-ui-foundation` when building or changing UI.
+Follow the existing UI foundation in `src/styles.css` and shared UI primitives when building or changing UI.
 
 Use existing UI primitives before adding new primitives.
 

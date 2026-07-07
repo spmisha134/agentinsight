@@ -8,12 +8,12 @@ import org.junit.jupiter.api.Test;
 
 class PromptComparisonServiceTest {
     @Test
-    void prefersFocusedPromptWithSpecGuardrailsAndValidation() {
+    void prefersFocusedPromptWithRequirementGuardrailsAndValidation() {
         PromptComparisonService service = new PromptComparisonService(new PromptReviewService());
 
         var response = service.compare(new PromptComparisonRequest(
             "Read the whole repo and improve it",
-            "Implement specs/194-prompt-optimization-assistant-spec. Keep changes scoped. Run tests and build.",
+            "Implement docs/prompt-optimization/requirements.md. Keep changes scoped. Run tests and build.",
             TargetAgent.CODEX,
             null
         ));
@@ -23,4 +23,3 @@ class PromptComparisonServiceTest {
         assertThat(response.reasons()).isNotEmpty();
     }
 }
-

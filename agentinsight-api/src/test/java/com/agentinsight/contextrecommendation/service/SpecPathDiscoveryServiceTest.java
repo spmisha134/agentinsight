@@ -19,8 +19,8 @@ class SpecPathDiscoveryServiceTest {
     @Test
     void discoversSpecDirectoriesAsSelectablePaths() throws Exception {
         Path repo = tempDir.resolve("repo");
-        Files.createDirectories(repo.resolve("specs/190-context-recommendation-engine-spec"));
-        Files.writeString(repo.resolve("specs/190-context-recommendation-engine-spec/requirements.md"), "# Requirements");
+        Files.createDirectories(repo.resolve("docs/context-recommendation-engine"));
+        Files.writeString(repo.resolve("docs/context-recommendation-engine/requirements.md"), "# Requirements");
 
         SpecPathDiscoveryService service = new SpecPathDiscoveryService(
             new RepositoryRootResolver(new FakeRepository(repo)),
@@ -29,7 +29,7 @@ class SpecPathDiscoveryServiceTest {
 
         assertThat(service.discover(null))
             .anySatisfy(option -> {
-                assertThat(option.path()).isEqualTo("specs/190-context-recommendation-engine-spec/requirements.md");
+                assertThat(option.path()).isEqualTo("docs/context-recommendation-engine/requirements.md");
                 assertThat(option.label()).isEqualTo("requirements.md");
             });
     }

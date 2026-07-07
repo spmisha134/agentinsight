@@ -1,6 +1,6 @@
 # Contributing to AgentInsight
 
-AgentInsight uses spec-driven development. Before changing behavior, read the relevant specification and acceptance criteria, then keep the implementation scoped to that specification.
+AgentInsight uses requirement-driven development. Before changing behavior, read the relevant documented requirement and acceptance criteria, then keep the implementation scoped to that requirement.
 
 ## Development setup
 
@@ -48,7 +48,7 @@ cd agentinsight-ui && npm run build
 
 Every pull request should include:
 
-- the specification or issue being implemented
+- the requirement or issue being implemented
 - requirements satisfied
 - acceptance criteria validated
 - tests added or updated

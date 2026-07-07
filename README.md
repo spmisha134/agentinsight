@@ -89,9 +89,11 @@ Local Codex home
 AgentInsight API
   provider adapters -> rollout parser -> local SQLite index -> analytics services
         |
-        v
-AgentInsight UI
-  dashboard -> sessions -> search -> repositories -> costs -> models -> skills -> insights
+        +--> AgentInsight UI
+        |     dashboard -> sessions -> search -> repositories -> costs -> models -> skills -> insights
+        |
+        +--> AgentInsight MCP
+              read-only local context tools for MCP-compatible coding clients
 ```
 
 AgentInsight treats Codex data as read-only input. Provider-owned files such as `history.jsonl`, `sessions/`, and
@@ -112,6 +114,7 @@ Then open:
 | UI | <http://localhost:5173> |
 | API | <http://localhost:8081> |
 | Health check | <http://localhost:8081/api/health> |
+| MCP health check | <http://localhost:8081/api/mcp/health> |
 
 Stop the stack with:
 
@@ -158,11 +161,24 @@ npm install
 npm run dev
 ```
 
+MCP CLI:
+
+```bash
+cd agentinsight-mcp
+go run ./cmd/agentinsight-mcp version
+go run ./cmd/agentinsight-mcp tools
+go run ./cmd/agentinsight-mcp doctor --api-url http://localhost:8081
+```
+
+MCP client setup, including Claude Desktop stdio configuration, is documented in
+[agentinsight-mcp/docs/client-config.md](agentinsight-mcp/docs/client-config.md).
+
 Validation commands:
 
 ```bash
 npm run build
 npm run test
+cd agentinsight-mcp && go test ./...
 ```
 
 ## Project layout
@@ -170,6 +186,7 @@ npm run test
 ```text
 agentinsight-api/  Spring Boot API, parsing, persistence, analytics services
 agentinsight-ui/   React/Vite analytics UI
+agentinsight-mcp/  Go MCP adapter for local AgentInsight context
 docs/              Local runbooks and operational notes
 assets/images/     README screenshots
 .github/           Issue, pull request, and release templates
@@ -177,9 +194,9 @@ assets/images/     README screenshots
 
 ## Development model
 
-AgentInsight uses spec-driven development. New behavior should start from a documented requirement, issue, or
-specification, and pull requests should explain the requirements implemented, acceptance criteria satisfied, and tests
-added. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
+AgentInsight uses requirement-driven development. New behavior should start from a documented requirement or issue, and
+pull requests should explain the requirements implemented, acceptance criteria satisfied, and tests added. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 
 ## Key modules
 
@@ -195,6 +212,7 @@ added. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 | Token Waste Advisor | Evidence-backed waste reports and prompt-only analysis |
 | Task Context Analyzer | Repository-scoped context recommendations for new tasks |
 | Prompt Optimization | Focused prompt generation, review, comparison, and local save workflows |
+| MCP Adapter | Read-only local AgentInsight context exposed to MCP-compatible clients |
 
 ## Cost accuracy
 
@@ -219,6 +237,12 @@ Pricing must not be hardcoded into business logic.
 | Root agent instructions | [AGENTS.md](AGENTS.md) |
 | API agent instructions | [agentinsight-api/AGENTS.md](agentinsight-api/AGENTS.md) |
 | UI agent instructions | [agentinsight-ui/AGENTS.md](agentinsight-ui/AGENTS.md) |
+| MCP README | [agentinsight-mcp/README.md](agentinsight-mcp/README.md) |
+| MCP agent instructions | [agentinsight-mcp/AGENTS.md](agentinsight-mcp/AGENTS.md) |
+| MCP architecture | [agentinsight-mcp/docs/architecture.md](agentinsight-mcp/docs/architecture.md) |
+| MCP client config | [agentinsight-mcp/docs/client-config.md](agentinsight-mcp/docs/client-config.md) |
+| MCP tools | [agentinsight-mcp/docs/tools.md](agentinsight-mcp/docs/tools.md) |
+| MCP privacy | [agentinsight-mcp/docs/privacy.md](agentinsight-mcp/docs/privacy.md) |
 | Docker Compose | [docker-compose.yml](docker-compose.yml) |
 
 ## Releases

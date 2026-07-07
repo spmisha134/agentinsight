@@ -16,8 +16,7 @@ public class ClaudePromptBuilder extends AbstractPromptBuilder {
             context,
             "Follow project instructions and keep context focused.",
             "Follow project instructions and use only the relevant context below.",
-            "Specification"
+            "Requirements"
         );
     }
 }
-

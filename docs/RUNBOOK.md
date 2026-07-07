@@ -58,7 +58,7 @@ AgentInsight is optimized for use with **Gemini CLI**.
 - **Sub-Project Rules**: `agentinsight-api/AGENTS.md` and `agentinsight-ui/AGENTS.md`
 
 ### Custom Skill: `agentinsight-feature-implementer`
-This workspace includes a specialized skill for implementing features based on specifications.
+This workspace includes a specialized skill for implementing features based on documented requirements.
 
 #### 1. Activation
 To activate the skill in a session, you must first reload your skills:
@@ -67,8 +67,8 @@ To activate the skill in a session, you must first reload your skills:
 ```
 
 #### 2. Usage Examples
-- "Implement specs/200-task-context-analyzer"
-- "Complete Slice 2 of specs/180-usage-optimization"
+- "Implement task context analyzer requirements"
+- "Complete the next usage optimization slice"
 
 #### 3. Maintenance
 The skill source lives in `.agents/skills/`. To update the skill:

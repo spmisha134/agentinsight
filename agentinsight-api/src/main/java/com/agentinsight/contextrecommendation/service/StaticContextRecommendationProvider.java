@@ -61,7 +61,7 @@ public class StaticContextRecommendationProvider {
             file,
             RecommendationSource.SPECIFICATION,
             0.96,
-            "Specification path matches the requested task."
+            "Requirements path matches the requested task."
         )));
 
         repositoryScan.files().stream()
@@ -122,7 +122,7 @@ public class StaticContextRecommendationProvider {
 
     private String reason(RepositoryFile file, Set<String> keywords) {
         if (matchesKeywords(file.path(), keywords)) {
-            return "Path matches task or specification keywords.";
+            return "Path matches task or requirements keywords.";
         }
         return switch (file.type()) {
             case BACKEND_SOURCE -> "Backend source follows the service/controller architecture used by this task.";
@@ -130,7 +130,7 @@ public class StaticContextRecommendationProvider {
             case TEST -> "Tests are likely needed to validate this feature.";
             case CONFIG -> "Configuration may affect local API, build, or database behavior.";
             case DOC -> "Documentation helps validate the implementation contract.";
-            case SPEC -> "Specification context defines the feature contract.";
+            case SPEC -> "Requirements context defines the feature contract.";
             case UNKNOWN -> "Repository structure suggests this file may be related.";
         };
     }

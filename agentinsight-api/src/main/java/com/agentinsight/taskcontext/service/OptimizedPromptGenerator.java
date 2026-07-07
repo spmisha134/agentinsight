@@ -16,7 +16,7 @@ public class OptimizedPromptGenerator {
             .map(RecommendedFile::path)
             .toList();
         List<String> avoid = avoidedPaths.stream().map(AvoidedPath::path).toList();
-        List<String> requirements = List.of("Follow the repository specification and existing project rules.", "Keep changes scoped to the requested task.");
+        List<String> requirements = List.of("Follow repository requirements and existing project rules.", "Keep changes scoped to the requested task.");
         List<String> constraints = List.of("Do not read or modify unrelated provider source files.", "Do not ignore tests, security checks, or project rules.");
         List<String> deliverables = List.of("Implementation changes", "Focused tests", "Validation summary");
         List<String> validation = validationCommands(recommendedFiles);

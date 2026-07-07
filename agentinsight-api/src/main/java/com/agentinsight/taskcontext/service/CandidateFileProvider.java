@@ -101,7 +101,7 @@ public class CandidateFileProvider {
     private FileRole role(String path) {
         String normalized = path.toLowerCase(Locale.ROOT);
         if (normalized.endsWith("agents.md") || normalized.endsWith("claude.md") || normalized.endsWith("gemini.md")) return FileRole.INSTRUCTION;
-        if (normalized.endsWith("readme.md") || normalized.startsWith("docs/") || normalized.contains("/docs/") || normalized.startsWith("specs/")) return FileRole.DOCUMENTATION;
+        if (normalized.endsWith("readme.md") || normalized.startsWith("docs/") || normalized.contains("/docs/")) return FileRole.DOCUMENTATION;
         if (normalized.contains("/test/") || normalized.startsWith("src/test") || normalized.contains("test.")) return FileRole.TEST;
         if (normalized.contains("migration") || normalized.endsWith(".sql")) return FileRole.MIGRATION;
         if (normalized.endsWith("build.gradle") || normalized.endsWith("build.gradle.kts") || normalized.endsWith("pom.xml") || normalized.endsWith("package.json")) return FileRole.BUILD;

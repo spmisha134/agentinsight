@@ -83,7 +83,7 @@ public class ActionPlanGenerator {
             case WHOLE_REPOSITORY_LOADING -> "Use 190 context before reading broadly";
             case UNRELATED_CONTEXT -> "Add an unrelated-module guardrail";
             case PROMPT_BLOAT, REPEATED_INSTRUCTIONS -> "Reference stable instructions";
-            case MISSING_SPEC_REFERENCE -> "Reference the exact spec path";
+            case MISSING_SPEC_REFERENCE -> "Reference the exact requirements path";
             case MISSING_CONTEXT_BOUNDARY, CONTEXT_DRIFT -> "Constrain actual context to the recommended baseline";
             case CACHE_INEFFICIENCY -> "Keep stable prompt and context prefixes";
             case REDUNDANT_FILE_LOADING -> "Avoid repeated file reads";
@@ -95,16 +95,16 @@ public class ActionPlanGenerator {
 
     private String description(WasteCategory category) {
         return switch (category) {
-            case WHOLE_REPOSITORY_LOADING -> "Begin with the spec and 190 recommended files, then expand only when evidence requires it.";
+            case WHOLE_REPOSITORY_LOADING -> "Begin with the requirements and recommended files, then expand only when evidence requires it.";
             case UNRELATED_CONTEXT -> "State which app layer is in scope and which directories should be avoided.";
             case PROMPT_BLOAT, REPEATED_INSTRUCTIONS -> "Move repeated project rules to stable instruction files and reference them.";
-            case MISSING_SPEC_REFERENCE -> "Provide the exact specs/... path so the agent does not infer the source of truth.";
+            case MISSING_SPEC_REFERENCE -> "Provide the exact requirements path so the agent does not infer required context.";
             case MISSING_CONTEXT_BOUNDARY, CONTEXT_DRIFT -> "Use the context recommendation baseline as the read list for this task.";
             case CACHE_INEFFICIENCY -> "Keep stable instructions unchanged across runs and avoid varying long prompt prefixes.";
             case REDUNDANT_FILE_LOADING -> "Ask the agent to keep earlier file observations in context and reread only after edits.";
-            case OVERLY_BROAD_TASK -> "Reduce the work into one spec slice with a small validation set.";
+            case OVERLY_BROAD_TASK -> "Reduce the work into one scoped slice with a small validation set.";
             case OUTPUT_OVEREXPLANATION -> "Ask for changed files and test results instead of a detailed walkthrough.";
-            case TOOL_CALL_OVERUSE -> "Provide exact files, spec, and validation commands to reduce discovery calls.";
+            case TOOL_CALL_OVERUSE -> "Provide exact files, requirements, and validation commands to reduce discovery calls.";
         };
     }
 
@@ -132,9 +132,9 @@ public class ActionPlanGenerator {
 
     private String afterExample(WasteCategory category) {
         return switch (category) {
-            case OUTPUT_OVEREXPLANATION -> "Implement the spec and finish with changed files plus tests run.";
-            case UNRELATED_CONTEXT -> "Implement the backend spec only. Avoid frontend files unless an API contract requires UI changes.";
-            default -> "Read AGENTS.md and the exact spec path. Use 190 recommended files as context and keep changes scoped.";
+            case OUTPUT_OVEREXPLANATION -> "Implement the requirement and finish with changed files plus tests run.";
+            case UNRELATED_CONTEXT -> "Implement the backend requirement only. Avoid frontend files unless an API contract requires UI changes.";
+            default -> "Read AGENTS.md and the exact requirements path. Use recommended files as context and keep changes scoped.";
         };
     }
 

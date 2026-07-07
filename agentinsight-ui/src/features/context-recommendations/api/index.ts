@@ -93,7 +93,7 @@ export async function getDependencyInsights(query: ContextRecommendationQuery): 
 }
 
 export async function getSpecPathOptions(): Promise<SpecPathOption[]> {
-  return getJson('/context-recommendations/spec-paths', 'Failed to load spec paths');
+  return getJson('/context-recommendations/spec-paths', 'Failed to load requirement paths');
 }
 
 export async function getContextRecommendationsFromSpecFile(task: string | undefined, file: File, limit = 25): Promise<ContextRecommendationResponse> {

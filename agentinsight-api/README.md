@@ -44,6 +44,7 @@ AgentInsight data path.
 - **Cost estimation** - calculates cost from token events using configurable pricing.
 - **Analytics services** - provides dashboard, context, cache, tool, command, replay, optimization, and repository data.
 - **Insight workflows** - powers token waste reports, task context recommendations, context recommendations, and prompt optimization.
+- **MCP support** - exposes read-only context and analytics endpoints consumed by `agentinsight-mcp`.
 - **Persistence** - manages AgentInsight-owned SQLite tables through Flyway migrations.
 
 ## How it works
@@ -138,6 +139,7 @@ Important resource files:
 | `/api/task-context-analyzer` | Task analysis, recommendations, feedback, and reindexing |
 | `/api/prompt-optimization` | Prompt generation, review, comparison, and saved history |
 | `/api/token-waste` | Waste overview, session reports, instruction analysis, and markdown export |
+| `/api/mcp` | Read-only MCP bridge endpoints for health, sessions, analytics, repositories, and context recommendations |
 
 ## Architecture
 
@@ -174,7 +176,7 @@ docker build -t agentinsight-backend .
 Backend changes should include focused unit tests and integration tests when persistence, filesystem access, provider
 import, or API behavior changes.
 
-Minimum coverage by specification:
+Minimum coverage by feature:
 
 - happy path
 - invalid input
@@ -188,7 +190,7 @@ Tests must use temporary directories or fixtures. They must not read from or wri
 
 - Never modify `~/.codex`, `history.jsonl`, `sessions/`, or `state_*.sqlite`.
 - Open provider-owned SQLite databases in read-only mode.
-- Continue imports past corrupt files when the specification requires it.
+- Continue imports past corrupt files when requirements call for it.
 - Ignore unknown provider events safely and traceably.
 - Keep pricing configurable; do not hardcode model prices in business logic.
 - Keep analytics deterministic and traceable to imported source data.

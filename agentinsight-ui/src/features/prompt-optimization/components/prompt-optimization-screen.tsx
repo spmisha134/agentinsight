@@ -92,11 +92,11 @@ export function PromptOptimizationScreen() {
             <form className="prompt-form" onSubmit={submitGenerate}>
               <label>
                 <span>Task</span>
-                <textarea value={task} onChange={(event) => setTask(event.target.value)} placeholder="Implement specs/194-prompt-optimization-assistant-spec" />
+                <textarea value={task} onChange={(event) => setTask(event.target.value)} placeholder="Implement prompt optimization assistant" />
               </label>
               <label>
-                <span>Spec Path</span>
-                <input value={specPath} onChange={(event) => setSpecPath(event.target.value)} placeholder="specs/194-prompt-optimization-assistant-spec" />
+                <span>Requirement Path</span>
+                <input value={specPath} onChange={(event) => setSpecPath(event.target.value)} placeholder="docs/prompt-optimization/requirements.md" />
               </label>
               <div className="prompt-controls">
                 <select value={targetAgent} onChange={(event) => setTargetAgent(event.target.value as TargetAgent)}>

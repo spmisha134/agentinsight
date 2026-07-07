@@ -181,7 +181,7 @@ public class TokenWasteService {
             Risk.LOW,
             EvidenceQuality.LOW,
             "Start broad and discover the task context.",
-            "Reference the exact spec path and use 190 recommended files before expanding context.",
+            "Reference the exact requirements path and use recommended files before expanding context.",
             "Open a detailed session report to compare replay evidence before and after the prompt change."
         );
     }
@@ -191,7 +191,7 @@ public class TokenWasteService {
             case WHOLE_REPOSITORY_LOADING, CONTEXT_DRIFT -> "Use 190 recommended context before expanding file reads.";
             case UNRELATED_CONTEXT -> "Add task-layer boundaries and avoid unrelated modules.";
             case PROMPT_BLOAT, REPEATED_INSTRUCTIONS -> "Reference stable rules instead of pasting them.";
-            case MISSING_SPEC_REFERENCE -> "Include the exact spec path.";
+            case MISSING_SPEC_REFERENCE -> "Include the exact requirements path.";
             case CACHE_INEFFICIENCY -> "Keep stable prompt/context prefixes.";
             case REDUNDANT_FILE_LOADING -> "Avoid repeated reads for unchanged files.";
             case OUTPUT_OVEREXPLANATION -> "Ask for concise summaries.";

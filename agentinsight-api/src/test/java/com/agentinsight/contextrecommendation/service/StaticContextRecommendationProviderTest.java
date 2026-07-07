@@ -19,12 +19,12 @@ class StaticContextRecommendationProviderTest {
     @Test
     void generatesStaticRecommendationsFromFixtureRepositoryAndSpecPath() throws Exception {
         Path repo = tempDir.resolve("fixture-repo");
-        Files.createDirectories(repo.resolve("specs/190-context-recommendation-engine"));
+        Files.createDirectories(repo.resolve("docs/context-recommendation-engine"));
         Files.createDirectories(repo.resolve("agentinsight-api/src/main/java/com/agentinsight/contextrecommendation/service"));
         Files.createDirectories(repo.resolve("agentinsight-api/src/test/java/com/agentinsight/contextrecommendation/service"));
         Files.createDirectories(repo.resolve("agentinsight-ui/src/features/context-recommendations/components"));
         Files.createDirectories(repo.resolve("node_modules/library"));
-        Files.writeString(repo.resolve("specs/190-context-recommendation-engine/requirements.md"), "# Requirements");
+        Files.writeString(repo.resolve("docs/context-recommendation-engine/requirements.md"), "# Requirements");
         Files.writeString(repo.resolve("agentinsight-api/src/main/java/com/agentinsight/contextrecommendation/service/ContextRecommendationService.java"), "class ContextRecommendationService {}");
         Files.writeString(repo.resolve("agentinsight-api/src/test/java/com/agentinsight/contextrecommendation/service/ContextRecommendationServiceTest.java"), "class ContextRecommendationServiceTest {}");
         Files.writeString(repo.resolve("agentinsight-ui/src/features/context-recommendations/components/context-recommendation-screen.tsx"), "export function Screen() { return null; }");
@@ -37,7 +37,7 @@ class StaticContextRecommendationProviderTest {
 
         var response = provider.recommend(
             repo,
-            new ContextRecommendationRequest(null, "Implement context recommendation engine", "specs/190-context-recommendation-engine", 20),
+            new ContextRecommendationRequest(null, "Implement context recommendation engine", "docs/context-recommendation-engine", 20),
             RecommendationMode.STATIC
         );
 
@@ -69,12 +69,12 @@ class StaticContextRecommendationProviderTest {
 
         var response = provider.recommend(
             repo,
-            new ContextRecommendationRequest(null, "context recommendation", "specs/missing", 20),
+            new ContextRecommendationRequest(null, "context recommendation", "docs/missing", 20),
             RecommendationMode.STATIC
         );
 
         assertThat(response.mode()).isEqualTo(RecommendationMode.STATIC);
         assertThat(response.recommendedItems()).isNotEmpty();
-        assertThat(response.warnings()).anyMatch(warning -> warning.contains("Spec path was not found"));
+        assertThat(response.warnings()).anyMatch(warning -> warning.contains("Requirements path was not found"));
     }
 }

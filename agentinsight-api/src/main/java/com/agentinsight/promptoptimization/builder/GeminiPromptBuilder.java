@@ -16,8 +16,7 @@ public class GeminiPromptBuilder extends AbstractPromptBuilder {
             context,
             "Read GEMINI.md.",
             "Read and follow GEMINI.md and all referenced project instructions.",
-            "Source of truth"
+            "Requirements"
         );
     }
 }
-

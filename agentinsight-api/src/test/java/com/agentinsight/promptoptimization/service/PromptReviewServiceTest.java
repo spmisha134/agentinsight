@@ -21,7 +21,7 @@ class PromptReviewServiceTest {
     @Test
     void flagsExcessiveContext() {
         var response = service.review(new PromptReviewRequest(
-            "Read the entire repository and implement specs/194. Keep scoped.",
+            "Read the entire repository and implement docs/prompt-optimization/requirements.md. Keep scoped.",
             TargetAgent.CODEX,
             null
         ));
@@ -29,4 +29,3 @@ class PromptReviewServiceTest {
         assertThat(response.issues()).extracting(issue -> issue.type()).contains(PromptIssueType.EXCESSIVE_CONTEXT);
     }
 }
-

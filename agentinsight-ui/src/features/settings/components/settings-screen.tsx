@@ -188,7 +188,7 @@ export function SettingsScreen({ activeProvider, providers, onProviderChanged }:
           </div>
         </Panel>
       ))}
-      <Panel title="Maintenance" description="Safe operations from the settings specification. Backend action wiring can be added when the settings API slice is implemented.">
+      <Panel title="Maintenance" description="Safe operations from the settings requirements. Backend action wiring can be added when the settings API slice is implemented.">
         <div className="maintenance-actions">
           <button className="secondary-button" type="button" disabled>Run Import</button>
           <button className="secondary-button" type="button" disabled>Reindex Search</button>

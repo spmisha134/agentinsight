@@ -65,10 +65,35 @@ jobs:
           name: agentinsight-ui-dist
           path: agentinsight-ui/dist
 
+  mcp:
+    name: MCP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Sources
+        uses: actions/checkout@v6
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.25.0'
+          cache-dependency-path: agentinsight-mcp/go.mod
+
+      - name: Test MCP
+        working-directory: agentinsight-mcp
+        run: go test ./...
+
+      - name: Build MCP
+        working-directory: agentinsight-mcp
+        run: go build ./cmd/agentinsight-mcp
+
+      - name: Smoke MCP CLI
+        working-directory: agentinsight-mcp
+        run: bash e2e/smoke.sh
+
   docker:
     name: Docker
     runs-on: ubuntu-latest
-    needs: [ api, ui ]
+    needs: [ api, ui, mcp ]
     steps:
       - name: Fetch Sources
         uses: actions/checkout@v6

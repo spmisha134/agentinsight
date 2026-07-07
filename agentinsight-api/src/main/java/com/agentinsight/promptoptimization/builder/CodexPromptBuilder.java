@@ -16,8 +16,7 @@ public class CodexPromptBuilder extends AbstractPromptBuilder {
             context,
             "Use repository instructions and relevant .agents guidance.",
             "Use repository instructions and relevant .agents guidance.",
-            "Source of truth"
+            "Requirements"
         );
     }
 }
-

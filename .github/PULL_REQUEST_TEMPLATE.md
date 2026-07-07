@@ -2,9 +2,9 @@
 
 Describe the change and why it is needed.
 
-## Specification or issue
+## Requirement or issue
 
-Reference the specification, issue, or documented requirement this implements.
+Reference the issue or documented requirement this implements.
 
 ## Validation
 

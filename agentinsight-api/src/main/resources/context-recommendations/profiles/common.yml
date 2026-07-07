@@ -13,8 +13,6 @@ ignoredPathSegments:
 classificationRules:
   - type: SPEC
     patterns:
-      - "specs/**"
-      - "**/specs/**"
       - "requirements.md"
       - "acceptance-criteria.md"
       - "api-contract.md"

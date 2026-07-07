@@ -69,14 +69,14 @@ public class InstructionWasteAnalyzer {
 
     private void addMissingSpecIssue(String instruction, String specPath, List<WasteCause> issues) {
         String lower = instruction.toLowerCase(Locale.ROOT);
-        if (specPath.isBlank() && !lower.contains("specs/") && !lower.matches("(?s).*\\b\\d{3}[-_][a-z0-9-]+.*")) {
+        if (specPath.isBlank() && !lower.contains("requirements") && !lower.matches("(?s).*\\b\\d{3}[-_][a-z0-9-]+.*")) {
             issues.add(staticCause(
                 WasteCategory.MISSING_SPEC_REFERENCE,
                 Severity.HIGH,
-                "The instruction does not reference the implementation spec.",
-                "no spec path",
-                "exact specs/... path",
-                "missing spec reference"
+                "The instruction does not reference the implementation requirements.",
+                "no requirements path",
+                "exact requirements or issue reference",
+                "missing requirements reference"
             ));
         }
     }
@@ -104,9 +104,9 @@ public class InstructionWasteAnalyzer {
             issues.add(staticCause(
                 WasteCategory.PROMPT_BLOAT,
                 Severity.MEDIUM,
-                "The instruction likely repeats stable project or spec material that can be referenced instead.",
+                "The instruction likely repeats stable project material that can be referenced instead.",
                 estimatedTokens + " estimated prompt tokens",
-                "short prompt plus spec reference",
+                "short prompt plus requirements reference",
                 "avoidable repeated text"
             ));
         }
@@ -226,7 +226,7 @@ public class InstructionWasteAnalyzer {
 
     private String titleFor(WasteCategory category) {
         return switch (category) {
-            case MISSING_SPEC_REFERENCE -> "Add the exact spec path";
+            case MISSING_SPEC_REFERENCE -> "Add the exact requirements reference";
             case WHOLE_REPOSITORY_LOADING -> "Avoid broad repository loading";
             case PROMPT_BLOAT, REPEATED_INSTRUCTIONS -> "Reference stable instructions instead of pasting them";
             case MISSING_CONTEXT_BOUNDARY -> "Add explicit read and avoid boundaries";
@@ -238,9 +238,9 @@ public class InstructionWasteAnalyzer {
 
     private String descriptionFor(WasteCategory category) {
         return switch (category) {
-            case MISSING_SPEC_REFERENCE -> "Reference the implementation spec directly so discovery can start from the source of truth.";
-            case WHOLE_REPOSITORY_LOADING -> "Ask the agent to read only the spec and relevant recommended files unless more evidence is needed.";
-            case PROMPT_BLOAT, REPEATED_INSTRUCTIONS -> "Keep stable rules in AGENTS.md, GEMINI.md, or the spec and reference those files.";
+            case MISSING_SPEC_REFERENCE -> "Reference the implementation requirements directly so discovery can start from documented context.";
+            case WHOLE_REPOSITORY_LOADING -> "Ask the agent to read only the requirements and relevant recommended files unless more evidence is needed.";
+            case PROMPT_BLOAT, REPEATED_INSTRUCTIONS -> "Keep stable rules in AGENTS.md, GEMINI.md, or documentation and reference those files.";
             case MISSING_CONTEXT_BOUNDARY -> "State which files or directories to inspect and which unrelated modules to avoid.";
             case OVERLY_BROAD_TASK -> "Reduce the prompt to one implementation slice with explicit validation.";
             case OUTPUT_OVEREXPLANATION -> "Request a short change summary and test result rather than a full walkthrough.";
@@ -253,8 +253,8 @@ public class InstructionWasteAnalyzer {
     }
 
     private String afterExample(WasteCategory category, InstructionAnalysisRequest request) {
-        String spec = request.specPath() == null || request.specPath().isBlank() ? "specs/195-token-waste-advisor-production-spec" : request.specPath();
-        return "Read AGENTS.md and " + spec + ". Implement only this spec, keep changes scoped, and validate with focused tests.";
+        String requirement = request.specPath() == null || request.specPath().isBlank() ? "docs/token-waste-advisor/requirements.md" : request.specPath();
+        return "Read AGENTS.md and " + requirement + ". Implement only this requirement, keep changes scoped, and validate with focused tests.";
     }
 
     private String verificationFor(WasteCategory category) {

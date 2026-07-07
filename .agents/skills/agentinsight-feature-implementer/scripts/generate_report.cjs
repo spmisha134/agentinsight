@@ -17,7 +17,7 @@ console.log(`
 # AgentInsight Implementation Report: ${specName}
 
 ## 🚀 Requirements Implemented
-(Summarize the primary requirements satisfied from the specification)
+(Summarize the primary requirements satisfied)
 
 ## 📂 Files Changed
 (List the key files created or modified)

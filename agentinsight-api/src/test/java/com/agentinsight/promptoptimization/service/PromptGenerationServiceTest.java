@@ -24,14 +24,14 @@ class PromptGenerationServiceTest {
             RecommendationMode.STATIC,
             0.8,
             68,
-            List.of(new ContextRecommendationItem("specs/194/requirements.md", ContextItemType.SPEC, RecommendationSource.SPECIFICATION, 0.9, "Spec")),
+            List.of(new ContextRecommendationItem("docs/prompt-optimization/requirements.md", ContextItemType.SPEC, RecommendationSource.SPECIFICATION, 0.9, "Requirements")),
             List.of(new ContextRecommendationItem("node_modules", ContextItemType.UNKNOWN, RecommendationSource.REPOSITORY, 0.7, "Dependency")),
             List.of()
         )));
 
         var response = service.generate(new PromptOptimizationRequest(
             "Implement prompt optimization assistant",
-            "specs/194-prompt-optimization-assistant-spec",
+            "docs/prompt-optimization/requirements.md",
             "agentinsight",
             TargetAgent.GEMINI,
             PromptSizeMode.BALANCED
@@ -42,7 +42,7 @@ class PromptGenerationServiceTest {
         assertThat(response.prompt()).contains("Read and follow GEMINI.md");
         assertThat(response.prompt()).doesNotContain("AGENTS.md");
         assertThat(response.prompt()).contains("Validation:");
-        assertThat(response.contextToRead()).contains("specs/194/requirements.md");
+        assertThat(response.contextToRead()).contains("docs/prompt-optimization/requirements.md");
         assertThat(response.contextToAvoid()).contains("node_modules");
     }
 
@@ -52,7 +52,7 @@ class PromptGenerationServiceTest {
 
         var response = service.generate(new PromptOptimizationRequest(
             "Implement prompt optimization assistant",
-            "specs/194-prompt-optimization-assistant-spec",
+            "docs/prompt-optimization/requirements.md",
             null,
             TargetAgent.CODEX,
             PromptSizeMode.MINIMAL
@@ -61,7 +61,7 @@ class PromptGenerationServiceTest {
         assertThat(response.usedContextRecommendations()).isFalse();
         assertThat(response.warnings()).anyMatch(warning -> warning.contains("Context recommendations are unavailable"));
         assertThat(response.prompt()).contains(".agents guidance");
-        assertThat(response.contextToRead()).contains("AGENTS.md", ".agents/skills", "specs/194-prompt-optimization-assistant-spec");
+        assertThat(response.contextToRead()).contains("AGENTS.md", ".agents/skills", "docs/prompt-optimization/requirements.md");
     }
 
     private PromptGenerationService service(Optional<ContextRecommendationResponse> contextResponse) {
@@ -83,4 +83,3 @@ class PromptGenerationServiceTest {
         }
     }
 }
-

@@ -40,11 +40,11 @@ public class PromptGenerationService {
             warnings.add("Task description is empty; generated prompt may be too broad.");
         }
         if (request.specPath() == null || request.specPath().isBlank()) {
-            warnings.add("No spec path provided.");
+            warnings.add("No requirements path provided.");
         }
         Optional<ContextRecommendationResponse> context = contextClient.recommendations(request);
         if (context.isEmpty()) {
-            warnings.add("Context recommendations are unavailable; generated prompt uses task and spec inputs only.");
+            warnings.add("Context recommendations are unavailable; generated prompt uses task and requirements inputs only.");
         }
         List<String> contextToRead = context
             .map(response -> response.recommendedItems().stream().map(ContextRecommendationItem::path).limit(limit(request)).toList())
@@ -114,4 +114,3 @@ public class PromptGenerationService {
         };
     }
 }
-

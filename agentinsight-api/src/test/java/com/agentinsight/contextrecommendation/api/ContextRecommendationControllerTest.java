@@ -19,12 +19,12 @@ class ContextRecommendationControllerTest {
         FakeService service = new FakeService();
         ContextRecommendationController controller = new ContextRecommendationController(service);
 
-        assertThat(controller.overview(null, "task", "specs/190").mode()).isEqualTo(RecommendationMode.STATIC);
-        assertThat(controller.recommendations(null, "task", "specs/190", 10).mode()).isEqualTo(RecommendationMode.STATIC);
-        assertThat(controller.similarTasks(null, "task", "specs/190").similarTasks()).isEmpty();
-        assertThat(controller.dependencies(null, "task", "specs/190").nodes()).isEmpty();
+        assertThat(controller.overview(null, "task", "docs/context").mode()).isEqualTo(RecommendationMode.STATIC);
+        assertThat(controller.recommendations(null, "task", "docs/context", 10).mode()).isEqualTo(RecommendationMode.STATIC);
+        assertThat(controller.similarTasks(null, "task", "docs/context").similarTasks()).isEmpty();
+        assertThat(controller.dependencies(null, "task", "docs/context").nodes()).isEmpty();
         assertThat(service.lastRequest.task()).isEqualTo("task");
-        assertThat(service.lastRequest.specPath()).isEqualTo("specs/190");
+        assertThat(service.lastRequest.specPath()).isEqualTo("docs/context");
     }
 
     private static class FakeService extends ContextRecommendationService {
@@ -60,7 +60,7 @@ class ContextRecommendationControllerTest {
 
         @Override
         public java.util.List<com.agentinsight.contextrecommendation.model.SpecPathOption> specPaths(String repositoryId) {
-            return List.of(new com.agentinsight.contextrecommendation.model.SpecPathOption("specs/190-context-recommendation-engine-spec", "190-context-recommendation-engine-spec"));
+            return List.of(new com.agentinsight.contextrecommendation.model.SpecPathOption("docs/context-recommendation-engine", "context-recommendation-engine"));
         }
     }
 }

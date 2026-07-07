@@ -30,9 +30,9 @@ class InstructionWasteAnalyzerTest {
 
     @Test
     void flagsRepeatedInstructionsAndPromptBloat() {
-        String prompt = ("Spec driven development. Never modify unrelated files. Acceptance criteria. Definition of done. ").repeat(80);
+        String prompt = ("Requirement-driven development. Never modify unrelated files. Acceptance criteria. Definition of done. ").repeat(80);
 
-        var response = analyzer.analyze(new InstructionAnalysisRequest(prompt, "specs/195-token-waste-advisor-production-spec", "CODEX"));
+        var response = analyzer.analyze(new InstructionAnalysisRequest(prompt, "docs/token-waste-advisor/requirements.md", "CODEX"));
 
         assertThat(response.issues()).extracting(issue -> issue.type())
             .contains(WasteCategory.REPEATED_INSTRUCTIONS, WasteCategory.PROMPT_BLOAT);
@@ -51,7 +51,7 @@ class InstructionWasteAnalyzerTest {
                 false,
                 null,
                 20,
-                "Read AGENTS.md and " + request.specPath() + ". Implement only this spec and run focused tests.",
+                "Read AGENTS.md and " + request.specPath() + ". Implement only these requirements and run focused tests.",
                 List.of(),
                 List.of(),
                 List.of()

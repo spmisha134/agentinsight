@@ -16,7 +16,7 @@ public class GenericPromptBuilder extends AbstractPromptBuilder {
             context,
             "Follow the project instructions.",
             "Follow the project instructions.",
-            "Specification"
+            "Requirements"
         );
     }
 }

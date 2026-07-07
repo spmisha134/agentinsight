@@ -14,11 +14,11 @@ class ContextRecommendationModelsTest {
     @Test
     void exposesRequiredEnumValuesAndResponseShape() {
         ContextRecommendationItem item = new ContextRecommendationItem(
-            "specs/190-context-recommendation-engine-spec/requirements.md",
+            "docs/context-recommendation-engine/requirements.md",
             ContextItemType.SPEC,
             RecommendationSource.SPECIFICATION,
             0.95,
-            "Specification path matches the requested task."
+            "Requirements path matches the requested task."
         );
         ContextRecommendationResponse response = new ContextRecommendationResponse(
             RecommendationMode.STATIC,
@@ -39,4 +39,3 @@ class ContextRecommendationModelsTest {
         assertThat(response.mode()).isEqualTo(RecommendationMode.STATIC);
     }
 }
-

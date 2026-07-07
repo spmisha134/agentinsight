@@ -17,7 +17,7 @@ class ContextExtractorTest {
     void extractsContextSegmentsAndMemoryReferences() throws Exception {
         Path rollout = tempDir.resolve("rollout.jsonl");
         Files.writeString(rollout, """
-            {"type":"message","payload":{"role":"user","content":"Read AGENTS.md and ../application-build-resources/AgentInsight/specs/130-context-memory-analytics/spec.md before implementing."}}
+            {"type":"message","payload":{"role":"user","content":"Read AGENTS.md and docs/context-memory/requirements.md before implementing."}}
             {"type":"message","payload":{"role":"assistant","content":"Acknowledged."}}
             """);
 

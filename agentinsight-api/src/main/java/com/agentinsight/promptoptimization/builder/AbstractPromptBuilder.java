@@ -16,7 +16,7 @@ abstract class AbstractPromptBuilder implements PromptBuilder {
         addList(prompt, "Likely unrelated context to avoid:", context.contextToAvoid());
         prompt.add("""
             Requirements:
-            - Implement according to the specification.
+            - Implement according to the documented requirements.
             - Keep changes scoped to this feature.
             - Reuse existing AgentInsight architecture and conventions.
             - Do not refactor unrelated modules.
@@ -74,4 +74,3 @@ abstract class AbstractPromptBuilder implements PromptBuilder {
         prompt.add(label + "\n" + values.stream().map(value -> "- " + value).reduce((a, b) -> a + "\n" + b).orElse(""));
     }
 }
-

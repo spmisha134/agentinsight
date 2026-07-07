@@ -6,19 +6,19 @@ The root `AGENTS.md` remains authoritative. This file adds backend-specific rule
 
 ## Source Of Truth
 
-Before implementing backend behavior, read the relevant specification under `../../application-build-resources/AgentInsight/specs`.
+Before implementing backend behavior, read the relevant documented requirement, issue, and acceptance criteria.
 
 Implementation must satisfy:
 
-1. specification
+1. documented requirement or issue
 2. requirements
 3. acceptance criteria
 4. tasks
 5. test plan
 
-Do not implement backend behavior that is not described by a specification.
+Do not implement backend behavior that is not described by a documented requirement, issue, or acceptance criterion.
 
-If the backend contract or data model is unclear, stop and request a specification update.
+If the backend contract or data model is unclear, stop and request clarification.
 
 ## Stack
 
@@ -30,7 +30,7 @@ Use:
 * SQLite
 * jOOQ where persistence logic requires structured database access
 
-Do not introduce a new persistence engine, web framework, serialization stack, or build tool unless the specification requires it.
+Do not introduce a new persistence engine, web framework, serialization stack, or build tool unless documented requirements require it.
 
 ## Architecture
 
@@ -72,7 +72,7 @@ Avoid:
 * static mutable state
 * business logic in controllers
 * large cross-feature utility classes
-* swallowing errors without at least traceable warning/error behavior when the spec requires it
+* swallowing errors without at least traceable warning/error behavior when required
 
 ## Provider And Import Safety
 
@@ -93,13 +93,13 @@ Open provider-owned SQLite databases in read-only mode.
 
 Application-owned writes are allowed only under configured AgentInsight data paths, such as `agentinsight.database-path`.
 
-Import failures must not stop the whole import when the specification says to continue. Corrupt files should be logged or surfaced as warnings while processing continues.
+Import failures must not stop the whole import when requirements say to continue. Corrupt files should be logged or surfaced as warnings while processing continues.
 
 Unknown provider events must be ignored safely and traceably.
 
 ## API Rules
 
-Backend APIs must match the relevant `api.md` specification.
+Backend APIs must match the documented API contract.
 
 Use stable response shapes with explicit model records.
 
@@ -117,7 +117,7 @@ Do not hardcode pricing, provider paths, or model-specific assumptions in busine
 
 Pricing must remain configurable.
 
-When adding tables, ensure migrations or schema creation match the spec data model.
+When adding tables, ensure migrations or schema creation match the documented data model.
 
 Use structured SQL access instead of ad hoc parsing for database-backed data.
 
@@ -129,7 +129,7 @@ For backend changes, run:
 ./gradlew test
 ```
 
-Every specification implementation needs:
+Every feature implementation needs:
 
 * unit tests
 * integration tests when persistence, filesystem, or API behavior changes

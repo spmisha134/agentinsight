@@ -53,14 +53,14 @@ class ReplayTimelineBuilderTest {
     void canRevealPromptsAndFilePathsWhenExplicitlyRequested() throws Exception {
         Path rollout = tempDir.resolve("rollout.jsonl");
         Files.writeString(rollout, """
-            {"type":"message","payload":{"role":"user","content":"open ../application-build-resources/AgentInsight/specs/170-agent-session-replay/spec.md"}}
+            {"type":"message","payload":{"role":"user","content":"open docs/agent-session-replay/requirements.md"}}
             """);
 
         var result = builder.build("session-1", rollout.toString(), "repo", "main", "unknown", new ReplayRedactionOptions(true, false, false, true));
 
         assertThat(result.events()).hasSize(1);
-        assertThat(result.events().getFirst().contentPreview()).contains("open ../application-build-resources/AgentInsight/specs/170-agent-session-replay/spec.md");
-        assertThat(result.events().getFirst().filePath()).isEqualTo("../application-build-resources/AgentInsight/specs/170-agent-session-replay/spec.md");
+        assertThat(result.events().getFirst().contentPreview()).contains("open docs/agent-session-replay/requirements.md");
+        assertThat(result.events().getFirst().filePath()).isEqualTo("docs/agent-session-replay/requirements.md");
     }
 
     @Test

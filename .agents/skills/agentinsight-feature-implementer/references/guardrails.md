@@ -3,14 +3,14 @@
 To prevent architectural drift and ensure a stable codebase, adhere to these strict guardrails during implementation.
 
 ## Architectural Integrity
-- **No Unrelated Changes**: Do not modify files or features that are not directly related to the specification being implemented.
+- **No Unrelated Changes**: Do not modify files or features that are not directly related to the requirement being implemented.
 - **No Global Refactoring**: Do not perform repository-wide refactoring.
 - **Stable Identifiers**: Do not rename:
     - Packages or modules
     - Public APIs or contract paths
     - Database tables or columns
     - UI component names or shared CSS classes
-- **Exception**: Only rename if the specification explicitly mandates it as a task.
+- **Exception**: Only rename if the requirement explicitly mandates it as a task.
 
 ## Leverage Existing Assets
 Before implementing a new utility or service, check for existing implementations in:

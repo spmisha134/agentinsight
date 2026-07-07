@@ -20,7 +20,7 @@ public class SpecificationContextScanner {
 
         Path resolved = resolveSpecPath(repositoryRoot, specPath.strip());
         if (resolved == null || !Files.exists(resolved)) {
-            return new SpecificationScanResult(true, false, List.of(), keywords(specPath), List.of("Spec path was not found: " + specPath));
+            return new SpecificationScanResult(true, false, List.of(), keywords(specPath), List.of("Requirements path was not found: " + specPath));
         }
 
         List<RepositoryFile> files;
@@ -31,7 +31,7 @@ public class SpecificationContextScanner {
                 .sorted(java.util.Comparator.comparing(RepositoryFile::path))
                 .toList();
         } catch (IOException | SecurityException e) {
-            return new SpecificationScanResult(true, true, List.of(), keywords(specPath), List.of("Spec scan completed partially: " + e.getMessage()));
+            return new SpecificationScanResult(true, true, List.of(), keywords(specPath), List.of("Requirements scan completed partially: " + e.getMessage()));
         }
         Set<String> terms = new LinkedHashSet<>(keywords(specPath));
         files.forEach(file -> terms.addAll(keywords(file.path())));
@@ -47,15 +47,6 @@ public class SpecificationContextScanner {
             Path fromRoot = repositoryRoot.resolve(specPath).normalize();
             if (Files.exists(fromRoot)) {
                 return fromRoot;
-            }
-            Path resourceRoot = repositoryRoot.getParent() == null
-                ? null
-                : repositoryRoot.getParent().resolve("application-build-resources/AgentInsight").normalize();
-            if (resourceRoot != null) {
-                Path fromResources = resourceRoot.resolve(specPath).normalize();
-                if (Files.exists(fromResources)) {
-                    return fromResources;
-                }
             }
         }
         return candidate.normalize();
@@ -79,9 +70,8 @@ public class SpecificationContextScanner {
         Set<String> terms = new LinkedHashSet<>();
         Arrays.stream(value.toLowerCase(Locale.ROOT).split("[^a-z0-9]+"))
             .filter(term -> term.length() >= 3)
-            .filter(term -> !List.of("src", "main", "java", "test", "spec", "specs").contains(term))
+            .filter(term -> !List.of("src", "main", "java", "test").contains(term))
             .forEach(terms::add);
         return terms;
     }
 }
-

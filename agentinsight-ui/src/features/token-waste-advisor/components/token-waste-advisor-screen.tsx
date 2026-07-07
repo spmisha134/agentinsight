@@ -134,11 +134,11 @@ export function TokenWasteAdvisorScreen({ sessions }: { sessions: SessionSummary
             <form className="prompt-form" onSubmit={submitInstruction}>
               <label>
                 <span>Instruction</span>
-                <textarea value={instruction} onChange={(event) => setInstruction(event.target.value)} placeholder="Implement specs/195-token-waste-advisor-production-spec. Keep changes scoped and validate acceptance criteria." />
+                <textarea value={instruction} onChange={(event) => setInstruction(event.target.value)} placeholder="Implement token waste advisor. Keep changes scoped and validate acceptance criteria." />
               </label>
               <label>
-                <span>Spec Path</span>
-                <input value={specPath} onChange={(event) => setSpecPath(event.target.value)} placeholder="specs/195-token-waste-advisor-production-spec" />
+                <span>Requirement Path</span>
+                <input value={specPath} onChange={(event) => setSpecPath(event.target.value)} placeholder="docs/token-waste-advisor/requirements.md" />
               </label>
               <div className="prompt-controls">
                 <select value={targetAgent} onChange={(event) => setTargetAgent(event.target.value)}>

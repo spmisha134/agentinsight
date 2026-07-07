@@ -17,10 +17,10 @@ public class PromptReviewService {
         String normalized = prompt.toLowerCase(Locale.ROOT);
         List<PromptIssue> issues = new ArrayList<>();
         if (prompt.strip().split("\\s+").length < 6 || normalized.matches(".*\\b(fix|implement|update|improve)\\b\\.?")) {
-            issues.add(issue(PromptIssueType.VAGUE_TASK, "Task definition is too broad.", "Name the exact spec, endpoint, UI, or behavior to change."));
+            issues.add(issue(PromptIssueType.VAGUE_TASK, "Task definition is too broad.", "Name the exact requirement, endpoint, UI, or behavior to change."));
         }
         if (!normalized.contains("spec") && !normalized.contains("requirements")) {
-            issues.add(issue(PromptIssueType.MISSING_SPEC, "No clear spec or source-of-truth reference found.", "Reference the relevant spec path or requirements file."));
+            issues.add(issue(PromptIssueType.MISSING_SPEC, "No clear requirements reference found.", "Reference the relevant requirements file or issue."));
         }
         if (normalized.contains("whole repo") || normalized.contains("entire repository") || normalized.contains("read everything")) {
             issues.add(issue(PromptIssueType.EXCESSIVE_CONTEXT, "Prompt asks for excessive repository context.", "List only relevant files or use context recommendations."));
@@ -55,12 +55,11 @@ public class PromptReviewService {
             Task:
             <state the concrete task>
 
-            Source of truth:
-            <spec path>
+            Requirements:
+            <requirements path or issue>
 
             Read only relevant context.
             Keep changes scoped. Do not refactor unrelated code.
             Run relevant tests/build and summarize validation.""";
     }
 }
-
